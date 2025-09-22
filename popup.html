@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Listing Scraper</title>
+  <style>
+    body{ font-family: Arial, sans-serif; width:460px; padding:12px; }
+    h3{ margin:0 0 10px 0; }
+    button{ padding:8px 10px; margin-right:8px; border-radius:6px; border:0; cursor:pointer; font-size:13px; }
+    #scrapeBtn { background:#0b5cff; color:white;}
+    #clearBtn { background:#ddd; }
+    #autoScrapeBtn { background:#0b5cff; color:white; border: 2px solid #0b5cff; }
+    #downloadCsv { background:#16a34a; color:white;}
+    #downloadXlsx { background:#1e40af; color:white;}
+    #downloadLog { background:#6b7280; color:white;}
+    #preview { margin-top:12px; max-height:320px; overflow:auto; background:#f8fafc; padding:10px; border-radius:6px; border:1px solid #eee; }
+    table{ width:100%; border-collapse:collapse; font-size:12px;}
+    th, td{ border:1px solid #eee; padding:6px; text-align:left; }
+    .muted{ color:#666; font-size:12px; }
+    .controls { display:flex; gap:6px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <h3>Listing Scraper</h3>
+
+  <div class="controls">
+    <button id="scrapeBtn">Scrape Page</button>
+    <button id="autoScrapeBtn">Auto Scrape All Pages</button>
+    <button id="clearBtn">Clear Highlights</button>
+  </div>
+
+  <div style="margin-top:8px;">
+    <button id="downloadCsv" disabled>Download CSV</button>
+    <button id="downloadXlsx" disabled>Download Excel (.xlsx)</button>
+    <button id="downloadLog" disabled>Download Log (.txt)</button>
+  </div>
+
+  <div id="meta" class="muted" style="margin-top:8px;">Status: <span id="statusText">Idle</span></div>
+
+  <div id="preview"></div>
+
+  <!-- SheetJS for XLSX building -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

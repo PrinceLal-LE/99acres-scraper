@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Listing Scraper",
+  "version": "1.1",
+  "description": "Scrape listings inside #responceWrapper and export CSV/Excel with visual highlights and error log. Auto-scrape across pagination.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Listing Scraper"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
